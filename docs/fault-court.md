@@ -129,9 +129,36 @@ Instruments: x3d_mcp `validate_xml` (X3D 4.0 XSD) and `semantic_diagnostics`, Py
 
 Plan, set, every verdict and the scoring script: x3d.loom `flywheel/court-4/` (`PREREG.md`, `RESULTS.md`). The checks: x3d_mcp PR 42. Failure modes 519 to 525.
 
-## Blind court 5 (plan of 28 Nov 2026): closing the gap without tricks
+## Blind court 5 (28 Nov 2026): the rules gained nothing, the stated intent did
 
-There is no court 5 score. This is the plan it will be run under, written and tested on a dummy set before any author is briefed.
+**Result.** Sixty new mistakes by three blind authors (behaviour, structure and data, look) and sixteen real ones rebuilt from public bug reports were sealed before the kernel was frozen, and opened once. Authors were given the 120 mistakes planted in earlier courts and told to repeat none.
+
+| Measure | Old kernel `2943b78` | New kernel `4040fe1` |
+|---|---|---|
+| **New mistakes proven, 56 by blind authors** | **20** | **20** |
+| Behaviour (17) | 3 | 3 |
+| Structure and data (19) | 11 | 11 |
+| Look (20) | 6 | 6 |
+| **Real mistakes from public reports, new (13)** | **4** | **4** |
+| Legal files with a complaint the reader judged wrong (96 files) | 7 | 7 |
+
+Instruments: x3d_mcp (X3D 4.0 XSD and semantic checks) on each scene with its intent lines removed; two blind second readers who did not know which kernel made a finding; "proven" means the reader says a finding names the planted mistake and the same check fires more on the fault than on its corrected twin. Full tables: x3d.loom `flywheel/court-5/RESULTS.md`.
+
+Between the two kernels lie 21 new or widened checks, written from a grid of 6,502 places where the X3D 4.0 object model says a mistake can occur. The new kernel closes every cell of that grid a file alone can decide (5,656). On the sealed sets it gained nothing: 0 mistakes gained, 0 lost. The pre-registered expectation that it would prove more failed, and so did four of the other seven.
+
+**What did move.** The court had a separate arm. A scene may say what it is for in a line a machine can test, for example `after 1.6s: Door.rotation[3] > 1.4`, and a headless play test in X_ITE 16.8.0 checks it. Eighteen of the 56 new mistakes carried such a line. The kernel missed 12 of those, and the play test caught 11 of the 12. Kernel or play test together reach 31 of 56. In the behaviour set the kernel proves 3 of 17 and the play test adds 9. This arm is never added to the kernel's score, and its assertions were written by each fault's own author, so it shows that the mechanism works when intent is stated and not that authors in the wild will state it.
+
+**Why the rules gained nothing.** By the reader's count 22 of the 60 faults break the standard outright and the kernel catches 18 of them; about 38 are legal X3D that plays or looks wrong, and it catches 6. The misses are scenes whose every field is legal: keyframes written as offsets where the field is absolute, a sequencer whose last state gets no share of the run, a level-of-detail centre left at the origin. No rule about one field, or a pair of fields, says those are wrong. The grid measured the ground the schema already describes.
+
+**What this means for the tether.** A checker can hold an X3D file to the standard. It cannot hold it to a purpose the file does not state. Court 5 is the first measurement in this series of the second kind of accountability: an X3D scene that carries its own expectations can be run against them by a machine, and on these sets that caught most of what the rules could not.
+
+**Also measured.** The rule writer's forecast was wrong in both directions (old kernel guessed at 6 to 12, was 20; a gain was expected, there was none). One real mistake slipped past a new check because the check compared two fields only when both were written and one was left at its default. The play test compared an array assertion as text and failed one correct file. Five of the seven wrong complaints on legal files are one `profile-component` message about TextureProperties and PhysicalMaterial under the Immersive profile. Departures from the plan are listed in the results file; the main one is that the rule writer's own reading was not recorded before the blind readers reported.
+
+Court 5 is now a seen set. Failure modes 595 to 600. Plan, pre-registration and sealed archives: x3d.loom `flywheel/court-5/`.
+
+### The plan the court ran under (written before any author was briefed)
+
+This section is kept as it stood before the result. It was written and tested on a dummy set before any author was briefed.
 
 **The gap has three parts.** Court 4's kernel named 18 of the 19 faults that repeated court 3 and 5 of the 21 that were new. Rules written from the last court's misses gained only repeats. And 8 of the 17 misses were legal files that are wrong only against what the author meant.
 
