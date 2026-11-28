@@ -129,6 +129,29 @@ Instruments: x3d_mcp `validate_xml` (X3D 4.0 XSD) and `semantic_diagnostics`, Py
 
 Plan, set, every verdict and the scoring script: x3d.loom `flywheel/court-4/` (`PREREG.md`, `RESULTS.md`). The checks: x3d_mcp PR 42. Failure modes 519 to 525.
 
+## Intent 1 (28 Nov 2026): stated intent written blind caught 43 of 45
+
+Court 5 showed that more rules did not reach new mistakes while a few lines of stated intent did. Intent 1 asked
+whether someone who never saw the mistake could write that intent. Four blind writers saw only the corrected court 5
+scenes and one sentence of purpose each, and wrote at most eight testable claims per scene in a wider grammar:
+fields over time, node counts, what is on screen, and real clicks, drags and key presses. The plan and the scoring
+rule were pushed before any claim was written.
+
+| On the 45 new mistakes the frozen kernel missed | Caught |
+|---|---|
+| Court 5, intent by each fault's own author | 13 |
+| Intent 1, blind writers | **43** |
+| Control: a golden picture of the corrected scene | 24 |
+
+Played three times in X_ITE 16.8.0, the claims held on all 96 legal files and never changed result between plays.
+Every mistake the golden picture caught was also caught by the claims; the claims' own gain is 19, eleven of them
+in scenes about behaviour, where the picture caught 1 of 14 and the claims 12 of 14.
+
+The honest limit: the writers saw the right answer, so this measures how well stated intent works as a regression
+test. In real work an author has the scene with the mistake in it. The next test gives the writer the faulty scene.
+Source: [x3d.loom `flywheel/intent-1/RESULTS.md`](https://github.com/hagopjay/x3d.loom/blob/main/flywheel/intent-1/RESULTS.md),
+failure modes 602 to 605.
+
 ## Blind court 5 (28 Nov 2026): the rules gained nothing, the stated intent did
 
 **Result.** Sixty new mistakes by three blind authors (behaviour, structure and data, look) and sixteen real ones rebuilt from public bug reports were sealed before the kernel was frozen, and opened once. Authors were given the 120 mistakes planted in earlier courts and told to repeat none.
